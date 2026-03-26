@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BERU — Gagne avec la Pub & l'Affiliation</title>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132763773985181" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --bg:#04050a; --s1:#080b16; --s2:#0c0f1e;
+  --gold:#f5c842; --gold2:#ff8c00;
+  --green:#00e87a; --blue:#3b82f6;
+  --purple:#a855f7; --red:#f43f5e; --cyan:#06b6d4;
+  --white:#eeeae0; --muted:rgba(238,234,224,.38);
+  --border:rgba(238,234,224,.07); --border2:rgba(238,234,224,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+a{text-decoration:none;}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .3s;}
+#cur-r{position:fixed;width:34px;height:34px;border:1.5px solid rgba(245,200,66,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease-out;}
+
+/* ── NOISE OVERLAY ── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:800;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+nav{position:fixed;top:0;inset-x:0;z-index:600;display:flex;align-items:center;justify-content:space-between;padding:18px 52px;background:rgba(4,5,10,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);animation:navIn .7s both;}
+@keyframes navIn{from{transform:translateY(-60px);opacity:0;}to{}}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em;cursor:none;}
+.logo-b{color:var(--gold);}.logo-dot{color:var(--green);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li a,.nav-tab{color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:2px;transition:color .25s,background .25s;cursor:none;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.nav-links li a:hover,.nav-tab:hover{color:var(--gold);}
+.nav-tab.active{color:var(--gold);background:rgba(245,200,66,.08);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-bal{display:flex;align-items:center;gap:6px;background:rgba(245,200,66,.07);border:1px solid rgba(245,200,66,.18);border-radius:100px;padding:6px 14px;font-size:.78rem;}
+.nb-v{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--gold);}
+.nav-cta{background:var(--gold);color:#000!important;font-family:'Syne',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.1em;padding:9px 20px;border-radius:3px;border:none;cursor:none;transition:box-shadow .3s,transform .2s;}
+.nav-cta:hover{box-shadow:0 0 24px rgba(245,200,66,.4);transform:translateY(-1px);}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ═══════════════════════════════════════════
+   PAGE 1 — ACCUEIL
+═══════════════════════════════════════════ */
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 24px 80px;position:relative;overflow:hidden;}
+.grid-bg{position:absolute;inset:0;background:linear-gradient(rgba(245,200,66,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,66,.03) 1px,transparent 1px);background-size:72px 72px;animation:gridScroll 25s linear infinite;}
+@keyframes gridScroll{to{transform:translateY(72px);}}
+.floater{position:absolute;font-size:1.4rem;opacity:.1;animation:floatRnd linear infinite;pointer-events:none;}
+@keyframes floatRnd{0%,100%{transform:translateY(0) rotate(0);opacity:.07;}50%{transform:translateY(-40px) rotate(10deg);opacity:.18;}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,232,122,.25);background:rgba(0,232,122,.06);padding:7px 18px;border-radius:100px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:28px;animation:up .8s .2s both;}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+h1.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,15vw,14rem);line-height:.88;letter-spacing:-.01em;animation:up .9s .4s both;}
+.h1-white{display:block;color:var(--white);}
+.h1-gold{display:block;background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite;}
+@keyframes shimmer{to{background-position:200%;}}
+.hero-desc{margin:28px auto 44px;max-width:540px;font-size:1.05rem;color:var(--muted);line-height:1.8;animation:up .9s .6s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:up .9s .8s both;}
+@keyframes up{from{opacity:0;transform:translateY(36px);}to{}}
+
+/* TICKER */
+.ticker-bar{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative;}
+.ticker-badge{position:absolute;left:0;top:0;bottom:0;z-index:2;background:var(--gold);color:#000;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.12em;padding:0 22px;display:flex;align-items:center;white-space:nowrap;}
+.ticker-track{display:flex;animation:tickerMove 24s linear infinite;padding:14px 0 14px 140px;width:max-content;}
+@keyframes tickerMove{to{transform:translateX(-50%);}}
+.t-item{padding:0 28px;white-space:nowrap;font-size:.8rem;color:var(--muted);}
+.t-earn{color:var(--green);font-weight:600;}
+.t-sep{color:var(--border2);padding:0 4px;}
+
+/* STATS STRIP */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat{padding:32px 40px;border-right:1px solid var(--border);text-align:center;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+/* SERVICES GRID */
+.section{padding:100px 52px;}
+.section-inner{max-width:1240px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--green);margin-bottom:16px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--green);}
+.s-title{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin-bottom:56px;}
+.accent{color:var(--gold);}
+.mono-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.mono-card{background:var(--s1);padding:40px 34px;position:relative;overflow:hidden;transition:background .3s;cursor:none;}
+.mono-card:hover{background:#111420;}
+.mono-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.mono-card:hover::before{transform:scaleX(1);}
+.mono-icon{font-size:2.2rem;margin-bottom:20px;display:block;}
+.mono-tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:10px;font-weight:500;}
+.mono-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:12px;}
+.mono-desc{font-size:.86rem;color:var(--muted);line-height:1.75;}
+.mono-earn{margin-top:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:.76rem;color:var(--green);}
+.mc-1{--c:var(--gold);}.mc-2{--c:var(--green);}.mc-3{--c:var(--blue);}
+.mc-4{--c:var(--gold2);}.mc-5{--c:var(--red);}.mc-6{--c:#aa66ff;}
+
+/* HOW IT WORKS */
+.how-section{padding:100px 52px;background:rgba(245,200,66,.02);border-top:1px solid var(--border);}
+.steps{display:flex;flex-direction:column;gap:0;max-width:960px;margin:0 auto;}
+.step{display:grid;grid-template-columns:72px 1fr;gap:28px;align-items:start;padding:36px 0;border-bottom:1px solid rgba(255,255,255,.05);transition:transform .3s;}
+.step:hover{transform:translateX(8px);}
+.step:last-child{border-bottom:none;}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:1;background:linear-gradient(135deg,var(--gold),transparent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.3;}
+.step-t{font-family:'Syne',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:8px;}
+.step-d{font-size:.9rem;color:var(--muted);line-height:1.7;}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.testi{background:var(--s1);border:1px solid var(--border);border-radius:6px;padding:32px;transition:transform .3s,border-color .3s;cursor:none;}
+.testi:hover{transform:translateY(-4px);border-color:rgba(245,200,66,.2);}
+.stars{color:var(--gold);font-size:.8rem;margin-bottom:14px;}
+.testi-q{color:var(--gold);font-size:2rem;opacity:.3;margin-bottom:8px;}
+.testi-txt{font-size:.86rem;color:rgba(238,234,224,.58);line-height:1.8;margin-bottom:22px;}
+.testi-meta{display:flex;align-items:center;gap:12px;}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#000;flex-shrink:0;}
+.tav-1{background:linear-gradient(135deg,var(--gold),var(--red));}.tav-2{background:linear-gradient(135deg,var(--green),var(--blue));}.tav-3{background:linear-gradient(135deg,#aa66ff,var(--red));}
+.tname{font-family:'Syne',sans-serif;font-weight:700;font-size:.86rem;}
+.trole{font-size:.73rem;color:var(--muted);}
+
+/* CTA BANNER */
+.cta-banner{margin:0 52px 100px;border-radius:6px;background:linear-gradient(135deg,rgba(245,200,66,.1),rgba(0,232,122,.05));border:1px solid rgba(245,200,66,.15);padding:90px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,.12) 0%,transparent 70%);}
+.cta-banner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,5rem);margin-bottom:16px;position:relative;}
+.cta-banner p{color:var(--muted);font-size:.98rem;max-width:460px;margin:0 auto 40px;line-height:1.8;position:relative;}
+
+/* ═══════════════════════════════════════════
+   PAGE 2 — AFFILIATION MARKETPLACE
+═══════════════════════════════════════════ */
+.hero-strip{background:linear-gradient(135deg,rgba(245,200,66,.06) 0%,rgba(0,232,122,.04) 100%);border-bottom:1px solid var(--border);padding:60px 52px 52px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden;}
+.hs-grid{position:absolute;inset:0;background:linear-gradient(rgba(245,200,66,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,66,.025) 1px,transparent 1px);background-size:56px 56px;animation:gridDrift 30s linear infinite;}
+@keyframes gridDrift{to{transform:translateX(56px);}}
+.hs-eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.hs-eyebrow::before{content:'';width:22px;height:1px;background:var(--green);}
+.hs-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5rem);line-height:.9;margin-bottom:14px;position:relative;z-index:1;}
+.hs-t1{display:block;color:var(--white);}
+.hs-t2{display:block;background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.hs-sub{font-size:.9rem;color:var(--muted);max-width:520px;line-height:1.7;position:relative;z-index:1;margin-bottom:24px;}
+.hs-tags{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;}
+.hs-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:100px;padding:5px 14px;font-size:.72rem;color:var(--muted);}
+.hs-tag strong{color:var(--white);}
+.dash-widget{background:var(--s1);border:1px solid var(--border2);border-radius:8px;padding:22px;min-width:250px;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.dw-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.dw-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;}
+.dw-live{display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--green);letter-spacing:.1em;}
+.dw-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:blink 1.2s infinite;}
+.dw-stats{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.dw-stat{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(255,255,255,.03);border-radius:4px;border:1px solid var(--border);}
+.dws-label{font-size:.7rem;color:var(--muted);}
+.dws-val{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;line-height:1;}
+.dws-val.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dws-val.green{color:var(--green);}.dws-val.blue{color:var(--blue);}
+.dw-chart{height:48px;display:flex;align-items:flex-end;gap:4px;margin-bottom:12px;}
+.dw-bar{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--gold),rgba(245,200,66,.2));animation:barGrow .8s cubic-bezier(.16,1,.3,1) both;}
+@keyframes barGrow{from{transform:scaleY(0);transform-origin:bottom;}to{}}
+.dw-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.73rem;letter-spacing:.1em;border:none;border-radius:4px;padding:9px;cursor:none;transition:box-shadow .3s;}
+.dw-btn:hover{box-shadow:0 8px 22px rgba(245,200,66,.3);}
+
+/* FILTERS */
+.filters-bar{padding:24px 52px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+.filter-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.filter-btn{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:100px;padding:7px 16px;font-size:.76rem;color:var(--muted);cursor:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:rgba(245,200,66,.1);border-color:rgba(245,200,66,.35);color:var(--gold);}
+.sort-select{background:var(--s1);border:1px solid var(--border);border-radius:4px;padding:7px 12px;color:var(--muted);font-size:.73rem;font-family:'DM Sans',sans-serif;outline:none;cursor:none;margin-left:auto;}
+
+/* AFFIL CARDS */
+.affil-section{padding:36px 52px 60px;}
+.section-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;}
+.section-ttl{font-family:'Syne',sans-serif;font-weight:900;font-size:1.4rem;}
+.section-ttl span{color:var(--gold);}
+.see-all{font-size:.73rem;color:var(--muted);letter-spacing:.08em;transition:color .2s;cursor:none;}
+.see-all:hover{color:var(--gold);}
+.affil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:18px;margin-bottom:50px;}
+.acard{background:var(--s1);border:1px solid var(--border);border-radius:8px;overflow:hidden;position:relative;cursor:none;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s;}
+.acard:hover{transform:translateY(-6px);border-color:var(--card-color,var(--gold));box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.acard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--card-color,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.acard:hover::before{transform:scaleX(1);}
+.acard-header{padding:18px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.acard-brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{width:42px;height:42px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border);}
+.brand-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:2px;}
+.brand-cat{font-size:.63rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.acard-badge{flex-shrink:0;}
+.badge-hot{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);color:var(--red);font-size:.57rem;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.08em;}
+.badge-new{background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.2);color:var(--green);font-size:.57rem;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.08em;}
+.badge-star{background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);color:var(--gold);font-size:.57rem;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.08em;}
+.acard-body{padding:14px 18px;}
+.acard-desc{font-size:.8rem;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.acard-comm{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:5px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.comm-pct{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;background:linear-gradient(135deg,var(--card-color,var(--gold)),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.comm-right{text-align:right;}
+.comm-type{font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;}
+.comm-fcfa{font-size:.72rem;color:rgba(238,234,224,.6);}
+.acard-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.ac-stat{flex:1;padding:7px 8px;text-align:center;border-right:1px solid var(--border);}
+.ac-stat:last-child{border-right:none;}
+.acs-val{font-family:'DM Mono',monospace;font-size:.78rem;font-weight:500;}
+.acs-lbl{font-size:.56rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+.prog-label{display:flex;justify-content:space-between;font-size:.63rem;color:var(--muted);margin-bottom:5px;}
+.prog-bar-bg{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-bottom:12px;}
+.prog-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--card-color,var(--gold)),var(--gold2));}
+.acard-cta{display:flex;gap:8px;padding:0 18px 18px;}
+.cta-main{flex:1;background:linear-gradient(135deg,var(--card-color,var(--gold)),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.73rem;letter-spacing:.08em;border:none;border-radius:4px;padding:9px;cursor:none;transition:box-shadow .3s;}
+.cta-main:hover{box-shadow:0 8px 22px rgba(245,200,66,.22);}
+.cta-info{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:.73rem;border-radius:4px;padding:9px 11px;cursor:none;transition:border-color .2s;}
+.cta-info:hover{border-color:var(--border2);}
+.cc-gold{--card-color:var(--gold);}.cc-green{--card-color:var(--green);}.cc-blue{--card-color:var(--blue);}
+.cc-purple{--card-color:var(--purple);}.cc-red{--card-color:var(--red);}.cc-cyan{--card-color:var(--cyan);}.cc-orange{--card-color:var(--gold2);}
+/* Featured */
+.acard-featured{grid-column:span 2;background:linear-gradient(135deg,rgba(245,200,66,.06),rgba(255,140,0,.03));border-color:rgba(245,200,66,.2);display:grid;grid-template-columns:1fr 1fr;}
+.acard-featured .af-left{padding:24px;border-right:1px solid var(--border);}
+.acard-featured .af-right{padding:24px;display:flex;flex-direction:column;justify-content:space-between;}
+.feat-eyebrow{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.feat-title{font-family:'Syne',sans-serif;font-weight:900;font-size:1.5rem;line-height:1.15;margin-bottom:10px;}
+.feat-title span{color:var(--gold);}
+.feat-desc{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:18px;}
+.feat-perks{display:flex;flex-direction:column;gap:8px;}
+.feat-perk{display:flex;align-items:center;gap:10px;font-size:.78rem;color:rgba(238,234,224,.7);}
+.feat-perk::before{content:'✓';color:var(--green);font-weight:700;}
+.feat-pct{font-family:'Bebas Neue',sans-serif;font-size:5.5rem;line-height:1;text-align:center;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.feat-pct-lbl{font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-top:-4px;margin-bottom:16px;}
+.feat-ex{background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.15);border-radius:4px;padding:10px 14px;text-align:center;margin-bottom:14px;}
+.feat-ex-txt{font-size:.68rem;color:var(--muted);}
+.feat-ex-val{font-family:'DM Mono',monospace;font-size:.9rem;color:var(--gold);margin-top:4px;}
+.feat-cta{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.1em;border:none;border-radius:5px;padding:13px;cursor:none;transition:box-shadow .3s;}
+.feat-cta:hover{box-shadow:0 12px 30px rgba(245,200,66,.32);}
+
+/* TABLE */
+.links-table{width:100%;border-collapse:collapse;background:var(--s1);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:50px;}
+.lt-head th{padding:11px 16px;text-align:left;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border);background:rgba(0,0,0,.2);}
+.lt-row td{padding:13px 16px;border-bottom:1px solid var(--border);font-size:.8rem;vertical-align:middle;}
+.lt-row:last-child td{border-bottom:none;}
+.lt-row:hover td{background:rgba(255,255,255,.02);}
+.lt-brand{display:flex;align-items:center;gap:10px;}
+.lt-icon{width:30px;height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;background:rgba(255,255,255,.05);flex-shrink:0;}
+.lt-bname{font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;}
+.lt-bcat{font-size:.63rem;color:var(--muted);}
+.lt-link-val{font-family:'DM Mono',monospace;font-size:.73rem;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lt-stat-up{color:var(--green);font-weight:600;}
+.lt-comm-val{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--gold);}
+.lt-status{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;padding:3px 10px;border-radius:100px;}
+.ls-active{background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.2);color:var(--green);}
+.ls-pending{background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);color:var(--gold);}
+.ls-dot{width:4px;height:4px;border-radius:50%;background:currentColor;}
+.lt-copy{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);font-size:.63rem;padding:4px 10px;border-radius:3px;cursor:none;transition:all .2s;font-family:'Syne',sans-serif;font-weight:700;}
+.lt-copy:hover{border-color:var(--gold);color:var(--gold);}
+
+/* HOW AFFIL */
+.how-affil{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:36px;margin-bottom:50px;}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.how-step{padding:18px 22px;border-right:1px solid var(--border);position:relative;}
+.how-step:last-child{border-right:none;}
+.how-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;background:linear-gradient(135deg,var(--gold),rgba(245,200,66,.15));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.how-icon{font-size:1.5rem;margin-bottom:8px;display:block;}
+.how-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;margin-bottom:6px;}
+.how-desc{font-size:.76rem;color:var(--muted);line-height:1.6;}
+.how-arrow{position:absolute;top:50%;right:-10px;transform:translateY(-50%);font-size:.9rem;color:var(--gold);opacity:.4;z-index:1;}
+
+/* ═══════════════════════════════════════════
+   PAGE 3 — POP-UPS
+═══════════════════════════════════════════ */
+.popups-page{padding:80px 52px;}
+.popup-showcase{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;}
+/* Popup card 1 */
+.popup-card{width:100%;max-width:460px;background:#07080e;border:1px solid rgba(245,200,66,.2);border-radius:12px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);position:relative;animation:cardIn .7s cubic-bezier(.34,1.4,.64,1) both;}
+@keyframes cardIn{from{opacity:0;transform:scale(.85) translateY(30px);}to{opacity:1;transform:none;}}
+.p-glow-top{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:120px;background:radial-gradient(ellipse,rgba(245,200,66,.18),transparent 70%);pointer-events:none;}
+.p-progress{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200%;animation:progressSlide 2s linear infinite;}
+@keyframes progressSlide{to{background-position:200%;}}
+.p-header{padding:22px 26px 0;display:flex;align-items:center;justify-content:space-between;}
+.p-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;color:var(--gold);}
+.p-close-btn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);cursor:none;transition:background .2s,color .2s;}
+.p-close-btn:hover{background:rgba(255,255,255,.1);color:var(--white);}
+.p-hero-area{padding:24px 26px 0;text-align:center;}
+.coin-ring{position:relative;width:100px;height:100px;margin:0 auto 18px;}
+.coin-ring-bg{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,rgba(245,200,66,.08),rgba(255,140,0,.06));border:1px solid rgba(245,200,66,.15);display:flex;align-items:center;justify-content:center;animation:ringPulse 2.5s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,.15);}50%{box-shadow:0 0 0 14px rgba(245,200,66,0);}}
+.coin-emoji{font-size:2.8rem;animation:coinSpin 4s ease-in-out infinite;}
+@keyframes coinSpin{0%,100%{transform:rotateY(0) scale(1);}50%{transform:rotateY(0) scale(1.08);}}
+.p-tag-small{display:inline-flex;align-items:center;gap:6px;background:rgba(0,232,122,.08);border:1px solid rgba(0,232,122,.2);color:var(--green);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:12px;}
+.p-tag-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:blink 1.2s infinite;}
+.p-headline{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:.9;margin-bottom:10px;}
+.ph-line1{display:block;color:var(--white);}
+.ph-line2{display:block;background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.p-sub-txt{font-size:.86rem;color:var(--muted);line-height:1.7;max-width:340px;margin:0 auto 22px;}
+.p-sub-txt strong{color:var(--gold);}
+.p-stats-row{display:flex;gap:0;width:100%;border:1px solid rgba(255,255,255,.06);border-radius:6px;overflow:hidden;margin-bottom:22px;}
+.p-stat-item{flex:1;padding:10px 6px;text-align:center;border-right:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);}
+.p-stat-item:last-child{border-right:none;}
+.ps-val{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ps-lbl{font-size:.58rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px;}
+.p-form-area{padding:0 26px 0;}
+.pf-wrap{position:relative;margin-bottom:10px;}
+.pf-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px 14px 12px 40px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .25s,box-shadow .25s;}
+.pf-inp:focus{border-color:rgba(245,200,66,.4);box-shadow:0 0 0 3px rgba(245,200,66,.08);}
+.pf-inp::placeholder{color:rgba(238,234,224,.2);}
+.pf-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;}
+.p-methods-row{display:flex;gap:8px;margin-bottom:14px;}
+.p-method-btn{flex:1;padding:8px 6px;text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:5px;cursor:none;transition:border-color .2s,background .2s;font-size:.7rem;color:var(--muted);}
+.p-method-btn.active,.p-method-btn:hover{border-color:rgba(245,200,66,.4);background:rgba(245,200,66,.06);color:var(--gold);}
+.p-method-btn span{display:block;font-size:1.1rem;margin-bottom:3px;}
+.p-cta-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:6px;cursor:none;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;margin-bottom:8px;}
+.p-cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,200,66,.32);}
+.p-no-thanks{text-align:center;font-size:.7rem;color:rgba(238,234,224,.28);margin-bottom:18px;cursor:none;}
+.p-footer-trust{background:rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.05);padding:12px 26px;display:flex;align-items:center;justify-content:space-between;}
+.pf-avs{display:flex;}
+.pf-av{width:22px;height:22px;border-radius:50%;border:2px solid #07080e;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#000;margin-left:-5px;}
+.pf-av:first-child{margin-left:0;}
+.av-g{background:linear-gradient(135deg,var(--gold),var(--gold2));}.av-gr{background:linear-gradient(135deg,var(--green),var(--blue));}.av-p{background:linear-gradient(135deg,var(--purple),var(--red));}.av-o{background:linear-gradient(135deg,var(--gold2),var(--gold));}
+.pf-trust-txt{font-size:.66rem;color:var(--muted);margin-left:10px;}
+.pf-trust-txt strong{color:rgba(238,234,224,.6);}
+.pf-secure{font-size:.63rem;color:rgba(238,234,224,.22);}
+
+/* Popup 2 — countdown */
+.popup-card-2{width:100%;max-width:460px;background:#060208;border:1px solid rgba(168,85,247,.25);border-radius:12px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);position:relative;animation:cardIn .7s .1s cubic-bezier(.34,1.4,.64,1) both;}
+.p2-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:260px;height:90px;background:radial-gradient(ellipse,rgba(168,85,247,.2),transparent 70%);pointer-events:none;}
+.p2-prog{height:3px;background:linear-gradient(90deg,var(--purple),var(--red),var(--purple));background-size:200%;animation:progressSlide 1.5s linear infinite;}
+.p2-hd{padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;}
+.p2-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--purple);letter-spacing:.08em;}
+.p2-body{padding:18px 22px;}
+.p2-flash{display:flex;align-items:center;gap:7px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);margin-bottom:14px;}
+.p2-flash-icon{animation:flashBlink .6s infinite;}
+@keyframes flashBlink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.p2-title{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:.92;margin-bottom:10px;}
+.p2-t1{display:block;color:var(--white);}
+.p2-t2{display:block;background:linear-gradient(120deg,var(--purple),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.p2-sub{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;}
+.p2-sub strong{color:var(--white);}
+.p2-timer{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.15);border-radius:8px;padding:14px;margin-bottom:18px;}
+.p2-t-block{text-align:center;}
+.p2-t-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1;background:linear-gradient(135deg,var(--purple),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;min-width:48px;display:block;}
+.p2-t-lbl{font-size:.56rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+.p2-t-sep{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:rgba(168,85,247,.4);line-height:1.2;}
+.p2-bonus-box{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(244,63,94,.06));border:1px solid rgba(168,85,247,.2);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.p2-bonus-icon{font-size:1.8rem;flex-shrink:0;}
+.p2-bonus-t strong{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:.86rem;margin-bottom:3px;}
+.p2-bonus-t span{font-size:.74rem;color:var(--muted);}
+.p2-cta{width:100%;padding:13px;background:linear-gradient(135deg,var(--purple),var(--red));color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:6px;cursor:none;transition:transform .2s,box-shadow .3s;margin-bottom:10px;}
+.p2-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(168,85,247,.3);}
+.p2-no{text-align:center;font-size:.68rem;color:rgba(238,234,224,.25);cursor:none;margin-bottom:16px;}
+
+/* Popup 3 — parrainage */
+.popup-card-3{width:100%;max-width:460px;background:linear-gradient(160deg,#06080f,#04060c);border:1px solid rgba(0,232,122,.15);border-radius:12px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);position:relative;animation:cardIn .7s .2s cubic-bezier(.34,1.4,.64,1) both;}
+.p3-topbar{background:linear-gradient(90deg,#001a0f,#002614);border-bottom:1px solid rgba(0,232,122,.1);padding:9px 22px;display:flex;align-items:center;justify-content:space-between;}
+.p3-live{display:flex;align-items:center;gap:5px;font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);}
+.p3-ldot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:blink 1s infinite;}
+.p3-earn-live{font-size:.66rem;color:var(--muted);}
+.p3-earn-val{color:var(--green);font-weight:700;transition:all .3s;}
+.p3-body{padding:22px 22px 0;}
+.p3-icon-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.p3-icon-big{font-size:2.8rem;animation:floatRnd 3s ease-in-out infinite;}
+.p3-tagline{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:5px;}
+.p3-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:.95;}
+.p3-t1{display:block;color:var(--white);}
+.p3-t2{display:block;background:linear-gradient(120deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.p3-link-area{background:rgba(0,232,122,.04);border:1px solid rgba(0,232,122,.12);border-radius:8px;padding:14px;margin-bottom:16px;}
+.p3-link-lbl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:7px;}
+.p3-link-row{display:flex;gap:7px;}
+.p3-link-inp{flex:1;background:rgba(0,0,0,.3);border:1px solid rgba(0,232,122,.1);border-radius:4px;padding:8px 11px;color:var(--green);font-family:'DM Mono',monospace;font-size:.74rem;outline:none;}
+.p3-copy{background:var(--green);color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.68rem;padding:8px 14px;border:none;border-radius:4px;cursor:none;transition:box-shadow .2s;white-space:nowrap;letter-spacing:.06em;}
+.p3-copy:hover{box-shadow:0 0 18px rgba(0,232,122,.4);}
+.p3-share-lbl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.p3-share-row{display:flex;gap:7px;margin-bottom:16px;}
+.p3-share-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:9px 5px;cursor:none;transition:border-color .2s;font-size:.6rem;color:var(--muted);}
+.p3-share-btn:hover{border-color:rgba(0,232,122,.25);color:var(--white);}
+.p3-share-btn span:first-child{font-size:1.3rem;}
+.p3-levels{display:flex;gap:6px;margin-bottom:18px;}
+.p3-level{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:5px;padding:9px 7px;text-align:center;}
+.p3l-pct{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--green);line-height:1;}
+.p3l-lbl{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+.p3l-type{font-size:.62rem;color:var(--muted);margin-top:3px;}
+.p3-cta{width:100%;padding:13px;background:linear-gradient(135deg,var(--green),var(--blue));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:6px;cursor:none;transition:transform .2s,box-shadow .3s;}
+.p3-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,232,122,.22);}
+.p3-footer{background:rgba(0,0,0,.2);border-top:1px solid rgba(0,232,122,.07);padding:11px 22px;display:flex;align-items:center;justify-content:space-between;}
+.p3-close-lnk{font-size:.66rem;color:var(--muted);cursor:none;}
+.p3-secure{font-size:.63rem;color:rgba(238,234,224,.2);}
+
+/* ═══════════════════════════════════════════
+   PAGE 4 — INSCRIPTION
+═══════════════════════════════════════════ */
+.signup-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 24px 60px;}
+.signup-box{width:100%;max-width:960px;display:grid;grid-template-columns:1fr 1fr;background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 60px 160px rgba(0,0,0,.8);}
+.signup-left{background:linear-gradient(160deg,rgba(245,200,66,.12) 0%,rgba(0,232,122,.05) 100%);padding:50px 42px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-right:1px solid var(--border);}
+.signup-left::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,200,66,.18) 0%,transparent 70%);border-radius:50%;}
+.signup-left::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,232,122,.12) 0%,transparent 70%);border-radius:50%;}
+.sl-logo{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.08em;margin-bottom:32px;color:var(--gold);}
+.sl-logo span{color:var(--green);}
+.sl-headline{font-family:'Syne',sans-serif;font-weight:900;font-size:1.9rem;line-height:1.15;margin-bottom:14px;}
+.sl-headline em{font-style:normal;color:var(--gold);}
+.sl-sub{font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:32px;}
+.sl-perks{display:flex;flex-direction:column;gap:12px;}
+.sl-perk{display:flex;align-items:center;gap:11px;font-size:.83rem;color:rgba(238,234,224,.7);}
+.sl-check{width:20px;height:20px;background:rgba(0,232,122,.12);border:1px solid rgba(0,232,122,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:var(--green);flex-shrink:0;}
+.sl-bottom{margin-top:36px;}
+.sl-trust{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--muted);}
+.sl-avs{display:flex;}
+.sl-av{width:26px;height:26px;border-radius:50%;border:2px solid var(--s1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.58rem;color:#000;margin-left:-6px;}
+.sl-av:first-child{margin-left:0;}
+.signup-right{padding:50px 42px;display:flex;flex-direction:column;}
+.sr-title{font-family:'Syne',sans-serif;font-weight:900;font-size:1.55rem;margin-bottom:5px;}
+.sr-sub{font-size:.83rem;color:var(--muted);margin-bottom:28px;}
+.sr-sub a{color:var(--gold);}
+.sr-tabs{display:flex;gap:0;background:rgba(255,255,255,.04);border-radius:4px;padding:4px;margin-bottom:26px;}
+.sr-tab{flex:1;padding:8px 14px;text-align:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:none;color:var(--muted);border-radius:3px;cursor:none;transition:background .25s,color .25s;}
+.sr-tab.active{background:var(--gold);color:#000;}
+.step-indicator{display:flex;align-items:center;gap:7px;margin-bottom:24px;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s,transform .3s;}
+.step-dot.active{background:var(--gold);transform:scale(1.4);}
+.step-dot.done{background:var(--green);}
+.step-line2{flex:1;height:1px;background:var(--border);}
+.step-count{font-size:.68rem;color:var(--muted);letter-spacing:.1em;margin-left:auto;}
+.signup-form{display:flex;flex-direction:column;gap:14px;}
+.signup-form.hidden{display:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.field input,.field select{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:3px;padding:11px 13px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;transition:border-color .25s,box-shadow .25s;outline:none;cursor:none;}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.1);}
+.field input::placeholder{color:rgba(238,234,224,.18);}
+.field select option{background:var(--s2);}
+.pw-strength{display:flex;gap:4px;margin-top:5px;}
+.pw-bar{flex:1;height:3px;background:var(--border);border-radius:2px;transition:background .3s;}
+.pw-bar.weak{background:var(--red);}.pw-bar.medium{background:var(--gold2);}.pw-bar.strong{background:var(--green);}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.method-btn{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:4px;padding:12px;text-align:center;cursor:none;transition:border-color .25s,background .25s;}
+.method-btn:hover,.method-btn.selected{border-color:rgba(245,200,66,.4);background:rgba(245,200,66,.06);}
+.method-btn span{display:block;font-size:1.3rem;margin-bottom:5px;}
+.method-btn p{font-family:'Syne',sans-serif;font-weight:700;font-size:.76rem;}
+.method-btn small{font-size:.66rem;color:var(--muted);}
+.ref-row{display:flex;gap:7px;}
+.ref-row input{flex:1;}
+.ref-apply{background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.25);color:var(--gold);font-size:.72rem;font-weight:700;padding:0 12px;border-radius:3px;cursor:none;transition:background .2s;white-space:nowrap;font-family:'Syne',sans-serif;}
+.ref-apply:hover{background:rgba(245,200,66,.2);}
+.terms-row{display:flex;align-items:flex-start;gap:9px;font-size:.76rem;color:var(--muted);line-height:1.5;}
+.terms-row input[type=checkbox]{margin-top:2px;accent-color:var(--gold);cursor:none;flex-shrink:0;}
+.terms-row a{color:var(--gold);}
+.btn-submit{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:14px;border:none;border-radius:3px;cursor:none;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;margin-top:3px;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(245,200,66,.28);}
+.btn-back{background:rgba(255,255,255,.06);color:var(--white);flex:0 0 auto;padding:14px 18px;}
+.or-div{display:flex;align-items:center;gap:11px;margin:4px 0;}
+.or-line{flex:1;height:1px;background:var(--border);}
+.or-txt{font-size:.7rem;color:var(--muted);letter-spacing:.1em;}
+.social-row{display:flex;gap:9px;}
+.social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:3px;padding:10px;font-size:.76rem;color:var(--muted);cursor:none;transition:border-color .2s,color .2s;}
+.social-btn:hover{border-color:rgba(245,200,66,.3);color:var(--white);}
+.signup-success{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 18px;flex:1;}
+.signup-success.show{display:flex;}
+.success-icon{font-size:3.8rem;margin-bottom:20px;animation:bounceIn .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bounceIn{from{opacity:0;transform:scale(.3);}to{}}
+.success-title{font-family:'Syne',sans-serif;font-weight:900;font-size:1.7rem;margin-bottom:9px;}
+.success-sub{font-size:.87rem;color:var(--muted);line-height:1.7;max-width:290px;margin:0 auto 24px;}
+.success-link{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.2);border-radius:4px;padding:12px 18px;font-family:'DM Mono',monospace;font-size:.8rem;color:var(--gold);margin-bottom:18px;width:100%;text-align:center;}
+
+/* ═══════════════════════════════════════════
+   SHARED BUTTONS & UTILS
+═══════════════════════════════════════════ */
+.btn-g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:.83rem;letter-spacing:.1em;text-transform:uppercase;padding:15px 34px;border-radius:3px;display:inline-flex;align-items:center;gap:9px;border:none;cursor:none;transition:transform .2s,box-shadow .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(245,200,66,.3);}
+.btn-o{background:transparent;color:var(--white);font-size:.83rem;letter-spacing:.08em;padding:15px 34px;border:1px solid var(--border);border-radius:3px;display:inline-flex;align-items:center;gap:9px;cursor:none;transition:border-color .3s,color .3s,transform .2s;}
+.btn-o:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:none;}
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25;margin:0;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 52px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);}
+.f-copy{font-size:.74rem;color:var(--muted);}
+.f-links{display:flex;gap:18px;}
+.f-links a{font-size:.74rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+.f-links a:hover{color:var(--gold);}
+
+/* TOAST */
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--s2);border:1px solid rgba(245,200,66,.3);color:var(--white);font-size:.8rem;padding:11px 22px;border-radius:6px;z-index:9100;opacity:0;transition:all .35s;box-shadow:0 14px 40px rgba(0,0,0,.5);white-space:nowrap;}
+
+@media(max-width:900px){
+  .mono-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .hero-strip{grid-template-columns:1fr;}.dash-widget{display:none;}
+  .acard-featured{grid-column:span 1;display:block;}
+  .acard-featured .af-left,.acard-featured .af-right{padding:20px;}
+  .how-grid{grid-template-columns:repeat(2,1fr);}
+  .signup-box{grid-template-columns:1fr;}.signup-left{display:none;}
+  .stats-strip{grid-template-columns:repeat(2,1fr);}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+}
+@media(max-width:600px){
+  nav{padding:14px 18px;}.nav-links{display:none;}.nav-bal{display:none;}
+  .section,.how-section,.popups-page,.affil-section{padding-left:18px;padding-right:18px;}
+  .filters-bar,.hero-strip{padding-left:18px;padding-right:18px;}
+  .cta-banner{margin:0 18px 60px;padding:60px 28px;}
+  footer{padding:24px 18px;flex-direction:column;text-align:center;}
+  .affil-grid{grid-template-columns:1fr;}
+  .mono-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr;}
+  .how-step{border-right:none!important;border-top:1px solid var(--border);}
+  .how-step:first-child{border-top:none;}
+  .popup-showcase{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════
+     NAV
+══════════════════════════════════ -->
+<nav>
+  <div class="logo" onclick="showPage('accueil')" style="cursor:none;">
+    <span class="logo-b">BERU</span><span class="logo-dot">.</span>
+  </div>
+  <ul class="nav-links">
+    <li><button class="nav-tab active" id="tab-accueil" onclick="showPage('accueil')">Accueil</button></li>
+    <li><button class="nav-tab" id="tab-affiliation" onclick="showPage('affiliation')">Affiliation</button></li>
+    <li><button class="nav-tab" id="tab-popups" onclick="showPage('popups')">Pop-ups</button></li>
+    <li><button class="nav-tab" id="tab-inscription" onclick="showPage('inscription')">Inscription</button></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-bal">💰 <span class="nb-v" id="nav-balance">47 800</span> <span style="font-size:.66rem;color:var(--muted);">FCFA</span></div>
+    <button class="nav-cta" onclick="showPage('inscription')">Commencer →</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE : ACCUEIL
+══════════════════════════════════ -->
+<div class="page active" id="page-accueil">
+
+  <!-- Floating money -->
+  <div class="floater" style="left:8%;top:20%;animation-duration:7s;">💰</div>
+  <div class="floater" style="left:84%;top:16%;animation-duration:9s;animation-delay:1s;">💵</div>
+  <div class="floater" style="left:14%;top:68%;animation-duration:8s;animation-delay:2s;">🤑</div>
+  <div class="floater" style="left:74%;top:60%;animation-duration:11s;animation-delay:.5s;">📈</div>
+  <div class="floater" style="left:50%;top:13%;animation-duration:6s;animation-delay:3s;">💸</div>
+  <div class="floater" style="left:91%;top:44%;animation-duration:10s;animation-delay:1.5s;">🏆</div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-tag"><span class="live-dot"></span>Revenus passifs en temps réel</div>
+    <h1 class="hero-title"><span class="h1-white">Monétise</span><span class="h1-gold">BERU</span></h1>
+    <p class="hero-desc">Affiche des publicités, partage ton lien d'affiliation et laisse l'argent rentrer pendant que tu dors. Deux méthodes. Un seul dashboard.</p>
+    <div class="hero-btns">
+      <button class="btn-g" onclick="showPage('affiliation')">Voir les offres affiliés ✦</button>
+      <button class="btn-o" onclick="showPage('inscription')">Créer mon compte →</button>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-badge">💸 LIVE</div>
+    <div class="ticker-track" id="main-ticker">
+      <span class="t-item">Kevin N. <span class="t-earn">+2 400 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Aïcha F. <span class="t-earn">+8 750 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Marie T. <span class="t-earn">+14 000 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Jean N. <span class="t-earn">+1 200 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Carine B. <span class="t-earn">+6 300 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Paul K. <span class="t-earn">+3 500 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Fatou D. <span class="t-earn">+9 100 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Eric S. <span class="t-earn">+22 500 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Kevin N. <span class="t-earn">+2 400 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Aïcha F. <span class="t-earn">+8 750 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Marie T. <span class="t-earn">+14 000 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Jean N. <span class="t-earn">+1 200 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Carine B. <span class="t-earn">+6 300 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Paul K. <span class="t-earn">+3 500 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Fatou D. <span class="t-earn">+9 100 FCFA</span></span><span class="t-sep t-item">·</span>
+      <span class="t-item">Eric S. <span class="t-earn">+22 500 FCFA</span></span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat reveal"><div class="stat-n" data-target="12400">0</div><div class="stat-l">Membres actifs</div></div>
+    <div class="stat reveal"><div class="stat-n" data-target="30">0</div><div class="stat-l">% commission max</div></div>
+    <div class="stat reveal"><div class="stat-n" data-target="48">0</div><div class="stat-l">h délai de paiement</div></div>
+    <div class="stat reveal"><div class="stat-n" data-target="200">0</div><div class="stat-l">Offres affiliés</div></div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Comment gagner</p>
+      <h2 class="s-title reveal">Toutes les façons de <span class="accent">gagner</span> avec BERU</h2>
+      <div class="mono-grid">
+        <div class="mono-card mc-1 reveal"><span class="mono-icon">📣</span><div class="mono-tag">Publicité Display</div><h3 class="mono-title">Bannières & Annonces</h3><p class="mono-desc">Des pubs s'affichent sur ton espace. Tu touches une rémunération à chaque vue (CPM) et à chaque clic (CPC). Zéro effort.</p><div class="mono-earn">💰 Jusqu'à <strong>15 000 FCFA/mois</strong></div></div>
+        <div class="mono-card mc-2 reveal"><span class="mono-icon">🔗</span><div class="mono-tag">Affiliation</div><h3 class="mono-title">Liens & Codes Promo</h3><p class="mono-desc">Partage ton lien unique. Pour chaque inscription ou achat via ton lien, tu reçois une commission directe.</p><div class="mono-earn">💰 Jusqu'à <strong>30% de commission</strong></div></div>
+        <div class="mono-card mc-3 reveal"><span class="mono-icon">📱</span><div class="mono-tag">Contenu Sponsorisé</div><h3 class="mono-title">Publications Sponsorisées</h3><p class="mono-desc">Les marques te paient pour intégrer leurs produits dans ton contenu. Plus ton audience est grande, plus tu gagnes.</p><div class="mono-earn">💰 Tarif libre <strong>+ bonus</strong></div></div>
+        <div class="mono-card mc-4 reveal"><span class="mono-icon">🎯</span><div class="mono-tag">Pub Ciblée</div><h3 class="mono-title">Annonces Programmatiques</h3><p class="mono-desc">Notre IA place automatiquement les meilleures annonces pour ton audience et maximise tes gains CPM.</p><div class="mono-earn">💰 Optimisé <strong>par IA</strong></div></div>
+        <div class="mono-card mc-5 reveal"><span class="mono-icon">🏷️</span><div class="mono-tag">Marketplace Affiliés</div><h3 class="mono-title">+200 Offres Disponibles</h3><p class="mono-desc">Accède à notre catalogue de produits et services à promouvoir. Choisis ce qui colle à ton audience.</p><div class="mono-earn">💰 <strong>+200 offres</strong> actives</div></div>
+        <div class="mono-card mc-6 reveal"><span class="mono-icon">📊</span><div class="mono-tag">Analytics Live</div><h3 class="mono-title">Dashboard Temps Réel</h3><p class="mono-desc">Suis tes clics, conversions et revenus en temps réel. Optimise tes sources pour maximiser tes gains.</p><div class="mono-earn">📈 Rapports <strong>quotidiens</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Le processus</p>
+      <h2 class="s-title reveal">En 4 étapes tu <span class="accent">commences</span> à gagner</h2>
+      <div class="steps">
+        <div class="step reveal"><div class="step-n">01</div><div><div class="step-t">Crée ton compte gratuitement</div><div class="step-d">Inscris-toi en 2 minutes. Aucune carte bancaire requise. Accès immédiat à toute la plateforme BERU.</div></div></div>
+        <div class="step reveal"><div class="step-n">02</div><div><div class="step-t">Choisis ta méthode de revenus</div><div class="step-d">Freelance, vente, formation ou affiliation — choisis ce qui correspond à tes compétences et ton style de vie.</div></div></div>
+        <div class="step reveal"><div class="step-n">03</div><div><div class="step-t">Publie ton offre ou copie ton lien</div><div class="step-d">Crée ton profil ou ta boutique en quelques clics. Nos outils simples te guident à chaque étape.</div></div></div>
+        <div class="step reveal"><div class="step-n">04</div><div><div class="step-t">Reçois tes paiements</div><div class="step-d">Retire tes gains via Mobile Money (MTN, Orange), virement bancaire ou PayPal. Rapide et sécurisé.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Témoignages</p>
+      <h2 class="s-title reveal">Ce que disent nos <span class="accent">membres</span></h2>
+      <div class="testi-grid">
+        <div class="testi reveal"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">J'ai partagé mon lien affilié sur mon groupe WhatsApp. En 3 semaines j'avais déjà 18 000 FCFA sur mon compte. Simple et rapide.</p><div class="testi-meta"><div class="tav tav-1">KN</div><div><div class="tname">Kevin Nkouang</div><div class="trole">Affilié BERU · Yaoundé</div></div></div></div>
+        <div class="testi reveal"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">Les pubs sur mon espace me rapportent environ 8 000 FCFA par mois sans rien faire. C'est du revenu passif pur.</p><div class="testi-meta"><div class="tav tav-2">AF</div><div><div class="tname">Aminata Faye</div><div class="trole">Blogueuse · Douala</div></div></div></div>
+        <div class="testi reveal"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">Le dashboard est au top. Je vois en temps réel mes clics et mes revenus. J'ai doublé mes gains en 1 mois.</p><div class="testi-meta"><div class="tav tav-3">JM</div><div><div class="tname">Jean-Marc Essomba</div><div class="trole">Influenceur · Bafoussam</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner reveal">
+    <h2>Ton lien t'attend. <span style="color:var(--gold)">Commence</span> maintenant.</h2>
+    <p>Inscription gratuite. Pas de carte bancaire. Commence à gagner dès aujourd'hui.</p>
+    <button class="btn-g" onclick="showPage('inscription')">Créer mon compte gratuit ✦</button>
+  </div>
+
+  <footer>
+    <div class="f-logo">BERU.</div>
+    <p class="f-copy">© 2025 BERU — Tous droits réservés.</p>
+    <div class="f-links"><a href="#">Confidentialité</a><a href="#">CGU</a><a href="#">Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : AFFILIATION
+══════════════════════════════════ -->
+<div class="page" id="page-affiliation">
+
+  <!-- Hero strip -->
+  <div class="hero-strip">
+    <div class="hs-grid"></div>
+    <div style="position:relative;z-index:1;">
+      <div class="hs-eyebrow">Marketplace Affiliation</div>
+      <h2 class="hs-title"><span class="hs-t1">Choisis ton</span><span class="hs-t2">Offre & Gagne</span></h2>
+      <p class="hs-sub">Sélectionne parmi +200 offres d'affiliation. Copie ton lien. Partage. Reçois ta commission directement sur MTN ou Orange Money.</p>
+      <div class="hs-tags">
+        <div class="hs-tag">🔗 <strong>200+</strong> offres actives</div>
+        <div class="hs-tag">💰 Commission jusqu'à <strong>40%</strong></div>
+        <div class="hs-tag">⚡ Paiement en <strong>48h</strong></div>
+        <div class="hs-tag">🌍 Disponible partout en <strong>Afrique</strong></div>
+      </div>
+    </div>
+    <div class="dash-widget">
+      <div class="dw-header"><span class="dw-title">Mes Gains</span><span class="dw-live"><span class="dw-dot"></span>LIVE</span></div>
+      <div class="dw-stats">
+        <div class="dw-stat"><span class="dws-label">Ce mois</span><span class="dws-val gold" id="dw-month">47 800 FCFA</span></div>
+        <div class="dw-stat"><span class="dws-label">Clics</span><span class="dws-val blue">312</span></div>
+        <div class="dw-stat"><span class="dws-label">Conversions</span><span class="dws-val green">28</span></div>
+      </div>
+      <div class="dw-chart">
+        <div class="dw-bar" style="height:35%;animation-delay:.05s"></div><div class="dw-bar" style="height:60%;animation-delay:.1s"></div>
+        <div class="dw-bar" style="height:45%;animation-delay:.15s"></div><div class="dw-bar" style="height:80%;animation-delay:.2s"></div>
+        <div class="dw-bar" style="height:55%;animation-delay:.25s"></div>
+        <div class="dw-bar" style="height:100%;animation-delay:.3s;background:linear-gradient(180deg,var(--green),rgba(0,232,122,.15))"></div>
+        <div class="dw-bar" style="height:88%;animation-delay:.35s"></div>
+      </div>
+      <button class="dw-btn" onclick="showToast('📊 Dashboard complet bientôt disponible !')">VOIR MON DASHBOARD →</button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <span class="filter-label">Catégorie</span>
+    <button class="filter-btn active" onclick="filterCards(this,'all')">Tout</button>
+    <button class="filter-btn" onclick="filterCards(this,'finance')">💳 Finance</button>
+    <button class="filter-btn" onclick="filterCards(this,'formation')">🎓 Formation</button>
+    <button class="filter-btn" onclick="filterCards(this,'tech')">💻 Tech</button>
+    <button class="filter-btn" onclick="filterCards(this,'ecom')">🛍️ E-commerce</button>
+    <button class="filter-btn" onclick="filterCards(this,'sante')">🏥 Santé</button>
+    <button class="filter-btn" onclick="filterCards(this,'voyage')">✈️ Voyage</button>
+    <select class="sort-select"><option>Commission ↓</option><option>Plus populaire</option><option>Récent</option></select>
+  </div>
+
+  <!-- Cards -->
+  <div class="affil-section">
+    <div class="section-row reveal"><h2 class="section-ttl">Offres <span>Top Affiliation</span></h2><a href="#" class="see-all">Voir tout →</a></div>
+    <div class="affil-grid">
+
+      <!-- FEATURED -->
+      <div class="acard acard-featured cc-gold reveal">
+        <div class="af-left">
+          <div class="feat-eyebrow">⭐ Offre Exclusive BERU</div>
+          <h3 class="feat-title">Programme Affilié<br><span>BERU Premium</span></h3>
+          <p class="feat-desc">L'offre la plus rémunératrice. Partage BERU à tes contacts et reçois jusqu'à 30% sur chaque inscription payante. Commission récurrente chaque mois.</p>
+          <div class="feat-perks">
+            <div class="feat-perk">Commission récurrente mensuelle</div>
+            <div class="feat-perk">Cookie de suivi 90 jours</div>
+            <div class="feat-perk">Matériaux marketing fournis</div>
+            <div class="feat-perk">Manager affilié dédié</div>
+          </div>
+        </div>
+        <div class="af-right">
+          <div><div class="feat-pct">30%</div><div class="feat-pct-lbl">De commission par vente</div></div>
+          <div class="feat-ex"><div class="feat-ex-txt">10 ventes × 15 000 FCFA</div><div class="feat-ex-val">= 45 000 FCFA ce mois 🤑</div></div>
+          <button class="feat-cta" onclick="copyAffil('BERU-PREMIUM')">🔗 OBTENIR MON LIEN AFFILIÉ</button>
+        </div>
+      </div>
+
+      <!-- MTN -->
+      <div class="acard cc-gold reveal" data-cat="finance">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(255,204,0,.08);">📱</div><div><div class="brand-name">MTN MoMo</div><div class="brand-cat">Finance · Mobile Money</div></div></div><div class="acard-badge"><span class="badge-hot">🔥 TOP 1</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Recommande MTN Mobile Money. Tu gagnes une commission fixe par compte activé + bonus sur les transactions.</p><div class="acard-comm"><div class="comm-pct">2500</div><div class="comm-right"><div class="comm-type">Par activation</div><div class="comm-fcfa">FCFA / compte activé</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.8★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">12.4%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">90j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>94%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:94%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('MTN-MOMO')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- EDUPRO -->
+      <div class="acard cc-purple reveal" data-cat="formation">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(168,85,247,.08);">🎓</div><div><div class="brand-name">EduPro Africa</div><div class="brand-cat">Formation · E-learning</div></div></div><div class="acard-badge"><span class="badge-new">✨ NOUVEAU</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Formations certifiantes en comptabilité, marketing, Excel et développement. Commissions élevées par inscription.</p><div class="acard-comm"><div class="comm-pct">25%</div><div class="comm-right"><div class="comm-type">Commission</div><div class="comm-fcfa">~3 700 FCFA / vente</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.7★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">9.2%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">60j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>81%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:81%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('EDUPRO')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- ORANGE -->
+      <div class="acard cc-orange reveal" data-cat="finance">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(255,140,0,.08);">🟠</div><div><div class="brand-name">Orange Money</div><div class="brand-cat">Finance · Mobile Money</div></div></div><div class="acard-badge"><span class="badge-hot">🔥 CHAUD</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Parraine des utilisateurs Orange Money. Bonus sur chaque ouverture de compte + commissions sur les premières transactions.</p><div class="acard-comm"><div class="comm-pct">2000</div><div class="comm-right"><div class="comm-type">Par activation</div><div class="comm-fcfa">FCFA / compte activé</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.6★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">11.5%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">90j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>88%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:88%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('ORANGE-MONEY')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- JUMIA -->
+      <div class="acard cc-red reveal" data-cat="ecom">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(244,63,94,.08);">🛒</div><div><div class="brand-name">Jumia Affilié</div><div class="brand-cat">E-commerce · Marketplace</div></div></div><div class="acard-badge"><span class="badge-star">⭐ BEST</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Affilie-toi à Jumia et gagne une commission sur chaque achat effectué via ton lien. +5 millions de produits.</p><div class="acard-comm"><div class="comm-pct">9%</div><div class="comm-right"><div class="comm-type">Par achat</div><div class="comm-fcfa">Variable / catégorie</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.5★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">7.8%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">30j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>76%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:76%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('JUMIA')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- VPN -->
+      <div class="acard cc-cyan reveal" data-cat="tech">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(6,182,212,.08);">🔒</div><div><div class="brand-name">SecureVPN Pro</div><div class="brand-cat">Tech · Cybersécurité</div></div></div><div class="acard-badge"><span class="badge-new">✨ NOUVEAU</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Service VPN premium avec abonnement mensuel. Commission récurrente chaque mois que ton filleul reste abonné.</p><div class="acard-comm"><div class="comm-pct">40%</div><div class="comm-right"><div class="comm-type">Récurrent</div><div class="comm-fcfa">Chaque mois / abonné</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.9★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">14.2%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">120j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>91%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:91%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('SECUREVPN')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- TRAVEL -->
+      <div class="acard cc-blue reveal" data-cat="voyage">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(59,130,246,.08);">✈️</div><div><div class="brand-name">AfricaTravel</div><div class="brand-cat">Voyage · Hôtels</div></div></div><div class="acard-badge"><span class="badge-star">⭐ POP.</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Réservations d'hôtels et vols en Afrique. Gagne sur chaque nuit réservée et chaque billet acheté via ton lien.</p><div class="acard-comm"><div class="comm-pct">8%</div><div class="comm-right"><div class="comm-type">Par réservation</div><div class="comm-fcfa">~4 500 FCFA moy./vente</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.4★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">6.5%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">45j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>69%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:69%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('AFRICATRAVEL')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+      <!-- MEDISHOP -->
+      <div class="acard cc-green reveal" data-cat="sante">
+        <div class="acard-header"><div class="acard-brand"><div class="brand-icon" style="background:rgba(0,232,122,.08);">🏥</div><div><div class="brand-name">MediShop CM</div><div class="brand-cat">Santé · Pharmacie</div></div></div><div class="acard-badge"><span class="badge-new">✨ NOUVEAU</span></div></div>
+        <div class="acard-body"><p class="acard-desc">Pharmacie en ligne livrant à domicile au Cameroun. Commission sur chaque commande de produits santé.</p><div class="acard-comm"><div class="comm-pct">12%</div><div class="comm-right"><div class="comm-type">Par commande</div><div class="comm-fcfa">~1 800 FCFA moy./vente</div></div></div><div class="acard-stats"><div class="ac-stat"><div class="acs-val">4.6★</div><div class="acs-lbl">Note</div></div><div class="ac-stat"><div class="acs-val">8.9%</div><div class="acs-lbl">Conv.</div></div><div class="ac-stat"><div class="acs-val">30j</div><div class="acs-lbl">Cookie</div></div></div><div class="prog-label"><span>Popularité</span><span>72%</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:72%"></div></div></div>
+        <div class="acard-cta"><button class="cta-main" onclick="copyAffil('MEDISHOP')">🔗 Mon lien affilié</button><button class="cta-info">ℹ</button></div>
+      </div>
+
+    </div>
+
+    <!-- MES LIENS -->
+    <div class="section-row reveal"><h2 class="section-ttl">Mes Liens <span>Actifs</span></h2><a href="#" class="see-all">Gérer →</a></div>
+    <table class="links-table reveal">
+      <thead class="lt-head"><tr><th>Partenaire</th><th>Lien affilié</th><th>Clics</th><th>Gains</th><th>Statut</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr class="lt-row"><td><div class="lt-brand"><div class="lt-icon">📱</div><div><div class="lt-bname">MTN MoMo</div><div class="lt-bcat">Finance</div></div></div></td><td><div class="lt-link-val">beru.com/ref/MTN-KN4821</div></td><td><span class="lt-stat-up">+312</span></td><td><span class="lt-comm-val">70 000 FCFA</span></td><td><span class="lt-status ls-active"><span class="ls-dot"></span>Actif</span></td><td><button class="lt-copy" onclick="copyTableLink(this,'beru.com/ref/MTN-KN4821')">Copier</button></td></tr>
+        <tr class="lt-row"><td><div class="lt-brand"><div class="lt-icon">🎓</div><div><div class="lt-bname">EduPro Africa</div><div class="lt-bcat">Formation</div></div></div></td><td><div class="lt-link-val">beru.com/ref/EDU-KN4821</div></td><td><span class="lt-stat-up">+189</span></td><td><span class="lt-comm-val">51 800 FCFA</span></td><td><span class="lt-status ls-active"><span class="ls-dot"></span>Actif</span></td><td><button class="lt-copy" onclick="copyTableLink(this,'beru.com/ref/EDU-KN4821')">Copier</button></td></tr>
+        <tr class="lt-row"><td><div class="lt-brand"><div class="lt-icon">🔒</div><div><div class="lt-bname">SecureVPN Pro</div><div class="lt-bcat">Tech</div></div></div></td><td><div class="lt-link-val">beru.com/ref/VPN-KN4821</div></td><td><span class="lt-stat-up">+94</span></td><td><span class="lt-comm-val">28 350 FCFA</span></td><td><span class="lt-status ls-pending"><span class="ls-dot"></span>En attente</span></td><td><button class="lt-copy" onclick="copyTableLink(this,'beru.com/ref/VPN-KN4821')">Copier</button></td></tr>
+      </tbody>
+    </table>
+
+    <!-- HOW AFFIL -->
+    <div class="how-affil reveal">
+      <div class="section-row" style="margin-bottom:24px;"><h2 class="section-ttl">Comment <span>Ça Marche</span></h2></div>
+      <div class="how-grid">
+        <div class="how-step"><div class="how-num">01</div><span class="how-icon">🎯</span><div class="how-title">Choisis une offre</div><div class="how-desc">Parcours le catalogue et sélectionne l'offre qui correspond à ton audience.</div><div class="how-arrow">→</div></div>
+        <div class="how-step"><div class="how-num">02</div><span class="how-icon">🔗</span><div class="how-title">Copie ton lien unique</div><div class="how-desc">Chaque offre génère un lien personnalisé. Tout clic est tracé pendant 30 à 120 jours.</div><div class="how-arrow">→</div></div>
+        <div class="how-step"><div class="how-num">03</div><span class="how-icon">📱</span><div class="how-title">Partage partout</div><div class="how-desc">WhatsApp, TikTok, Facebook — chaque partage est une opportunité de gagner.</div><div class="how-arrow">→</div></div>
+        <div class="how-step"><div class="how-num">04</div><span class="how-icon">💰</span><div class="how-title">Encaisse en 48h</div><div class="how-desc">Retire via MTN Money, Orange Money ou PayPal. Paiement automatique et sécurisé.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer><div class="f-logo">BERU.</div><p class="f-copy">© 2025 BERU — Marketplace Affiliation</p><div class="f-links"><a href="#">CGU Affiliés</a><a href="#">Support</a></div></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : POP-UPS
+══════════════════════════════════ -->
+<div class="page" id="page-popups">
+  <div class="popups-page">
+    <div style="text-align:center;margin-bottom:60px;">
+      <p class="eyebrow" style="justify-content:center;">Pop-ups d'affiliation</p>
+      <h2 style="font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.2rem);margin-bottom:12px;">Tes Pop-ups <span class="accent">Haute Conversion</span></h2>
+      <p style="color:var(--muted);font-size:.9rem;max-width:480px;margin:0 auto;">3 pop-ups animées prêtes à booster tes inscriptions et commissions affiliées.</p>
+    </div>
+    <div class="popup-showcase">
+
+      <!-- POPUP 1 — BIENVENUE -->
+      <div style="text-align:center;">
+        <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">01 · Bienvenue Affilié</p>
+        <div class="popup-card">
+          <div class="p-glow-top"></div>
+          <div class="p-progress"></div>
+          <div class="p-header"><div class="p-logo">BERU.</div><div class="p-close-btn">✕</div></div>
+          <div class="p-hero-area">
+            <div class="coin-ring"><div class="coin-ring-bg"><span class="coin-emoji">💰</span></div></div>
+            <div class="p-tag-small"><span class="p-tag-dot"></span>Offre de bienvenue exclusive</div>
+            <h3 class="p-headline"><span class="ph-line1">Commence à</span><span class="ph-line2">Gagner Maintenant</span></h3>
+            <p class="p-sub-txt">Rejoins l'affiliation BERU et reçois <strong>5 000 FCFA de bonus</strong> dès ta première commission.</p>
+            <div class="p-stats-row">
+              <div class="p-stat-item"><div class="ps-val">30%</div><div class="ps-lbl">Commission</div></div>
+              <div class="p-stat-item"><div class="ps-val">48h</div><div class="ps-lbl">Paiement</div></div>
+              <div class="p-stat-item"><div class="ps-val">12K</div><div class="ps-lbl">Affiliés</div></div>
+            </div>
+          </div>
+          <div class="p-form-area">
+            <div class="pf-wrap"><span class="pf-ico">✉️</span><input class="pf-inp" type="email" placeholder="Ton adresse email..."/></div>
+            <div class="pf-wrap"><span class="pf-ico">📱</span><input class="pf-inp" type="tel" placeholder="Numéro (MTN/Orange)..."/></div>
+            <div class="p-methods-row">
+              <div class="p-method-btn active" onclick="selectPMethod(this)"><span>📱</span>MTN</div>
+              <div class="p-method-btn" onclick="selectPMethod(this)"><span>🟠</span>Orange</div>
+              <div class="p-method-btn" onclick="selectPMethod(this)"><span>💳</span>PayPal</div>
+            </div>
+            <button class="p-cta-btn" onclick="showToast('🎉 Inscription réussie ! Vérifie ton email.')">🚀 REJOINDRE L'AFFILIATION BERU</button>
+            <div class="p-no-thanks">Non merci, je ne veux pas gagner d'argent.</div>
+          </div>
+          <div class="p-footer-trust">
+            <div style="display:flex;align-items:center;">
+              <div class="pf-avs"><div class="pf-av av-g">KN</div><div class="pf-av av-gr">AF</div><div class="pf-av av-p">JM</div><div class="pf-av av-o">+</div></div>
+              <span class="pf-trust-txt" style="margin-left:10px;"><strong>12 400 affiliés</strong> actifs</span>
+            </div>
+            <div class="pf-secure">🔒 100% sécurisé</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POPUP 2 — COUNTDOWN -->
+      <div style="text-align:center;">
+        <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">02 · Offre Flash Urgence</p>
+        <div class="popup-card-2">
+          <div class="p2-glow"></div>
+          <div class="p2-prog"></div>
+          <div class="p2-hd"><div class="p2-logo">BERU.</div><div class="p-close-btn">✕</div></div>
+          <div class="p2-body">
+            <div class="p2-flash"><span class="p2-flash-icon">⚡</span>OFFRE FLASH · EXPIRE DANS</div>
+            <h3 class="p2-title"><span class="p2-t1">Commission</span><span class="p2-t2">Doublée ×2</span></h3>
+            <p class="p2-sub">Pendant les prochaines <strong>24 heures seulement</strong>, chaque vente est rémunérée au double.</p>
+            <div class="p2-timer">
+              <div class="p2-t-block"><span class="p2-t-num" id="p2-h">23</span><div class="p2-t-lbl">heures</div></div>
+              <div class="p2-t-sep">:</div>
+              <div class="p2-t-block"><span class="p2-t-num" id="p2-m">59</span><div class="p2-t-lbl">minutes</div></div>
+              <div class="p2-t-sep">:</div>
+              <div class="p2-t-block"><span class="p2-t-num" id="p2-s">47</span><div class="p2-t-lbl">secondes</div></div>
+            </div>
+            <div class="p2-bonus-box"><div class="p2-bonus-icon">🎁</div><div class="p2-bonus-t"><strong>+5 000 FCFA offerts à l'inscription</strong><span>Bonus cumulable avec le doublement</span></div></div>
+            <button class="p2-cta" onclick="showToast('⚡ Accès Premium activé ! Commission doublée !')">⚡ ACTIVER MON ACCÈS PREMIUM</button>
+            <div class="p2-no">Non merci, je préfère rater cette offre.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POPUP 3 — PARRAINAGE -->
+      <div style="text-align:center;">
+        <p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">03 · Parrainage Viral</p>
+        <div class="popup-card-3">
+          <div class="p3-topbar">
+            <div class="p3-live"><span class="p3-ldot"></span>LIVE</div>
+            <div class="p3-earn-live">Gains: <span class="p3-earn-val" id="p3-earn">47 800 FCFA</span></div>
+          </div>
+          <div class="p3-body">
+            <div class="p3-icon-row"><span class="p3-icon-big">🔗</span><div><div class="p3-tagline">Programme de parrainage</div><h3 class="p3-title"><span class="p3-t1">Partage. Gagne.</span><span class="p3-t2">Répète ∞</span></h3></div></div>
+            <div class="p3-link-area">
+              <div class="p3-link-lbl">Ton lien affilié unique</div>
+              <div class="p3-link-row"><input class="p3-link-inp" value="beru.com/ref/TON-CODE" readonly/><button class="p3-copy" onclick="copyLinkP3()">COPIER</button></div>
+            </div>
+            <div class="p3-share-lbl">Partager sur</div>
+            <div class="p3-share-row">
+              <div class="p3-share-btn"><span>💬</span><span>WhatsApp</span></div>
+              <div class="p3-share-btn"><span>📘</span><span>Facebook</span></div>
+              <div class="p3-share-btn"><span>🎵</span><span>TikTok</span></div>
+              <div class="p3-share-btn"><span>✈️</span><span>Telegram</span></div>
+            </div>
+            <div class="p3-levels">
+              <div class="p3-level"><div class="p3l-pct">15%</div><div class="p3l-lbl">Standard</div><div class="p3l-type">Par vente</div></div>
+              <div class="p3-level" style="border-color:rgba(0,232,122,.15);"><div class="p3l-pct" style="background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">25%</div><div class="p3l-lbl">Pro</div><div class="p3l-type">10+ ventes</div></div>
+              <div class="p3-level" style="border-color:rgba(245,200,66,.15);"><div class="p3l-pct" style="background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">30%</div><div class="p3l-lbl">Premium</div><div class="p3l-type">VIP</div></div>
+            </div>
+            <button class="p3-cta" onclick="showToast('🔗 Lien beru.com/ref/TON-CODE copié !')">🚀 OBTENIR MON LIEN AFFILIÉ</button>
+          </div>
+          <div class="p3-footer"><span class="p3-close-lnk">Fermer ✕</span><span class="p3-secure">🔒 MTN & Orange Money</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer><div class="f-logo">BERU.</div><p class="f-copy">© 2025 BERU</p><div class="f-links"><a href="#">CGU</a><a href="#">Contact</a></div></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE : INSCRIPTION
+══════════════════════════════════ -->
+<div class="page" id="page-inscription">
+  <div class="signup-page">
+    <div class="signup-box">
+      <div class="signup-left">
+        <div>
+          <div class="sl-logo">BERU<span>.</span></div>
+          <h2 class="sl-headline">Commence à gagner <em>dès aujourd'hui</em></h2>
+          <p class="sl-sub">Rejoins +12 000 membres qui monétisent leur présence en ligne avec la pub et l'affiliation.</p>
+          <div class="sl-perks">
+            <div class="sl-perk"><div class="sl-check">✓</div>Inscription 100% gratuite</div>
+            <div class="sl-perk"><div class="sl-check">✓</div>Lien affilié unique dès l'inscription</div>
+            <div class="sl-perk"><div class="sl-check">✓</div>Paiement MTN &amp; Orange Money</div>
+            <div class="sl-perk"><div class="sl-check">✓</div>Dashboard en temps réel</div>
+            <div class="sl-perk"><div class="sl-check">✓</div>Commission jusqu'à 30%</div>
+          </div>
+        </div>
+        <div class="sl-bottom">
+          <div class="sl-trust">
+            <div class="sl-avs"><div class="sl-av" style="background:linear-gradient(135deg,var(--gold),var(--gold2));">KN</div><div class="sl-av" style="background:linear-gradient(135deg,var(--green),var(--blue));">AF</div><div class="sl-av" style="background:linear-gradient(135deg,var(--purple),var(--red));">JM</div><div class="sl-av" style="background:linear-gradient(135deg,var(--gold2),var(--gold));">CB</div></div>
+            <span>+12 400 membres actifs</span>
+          </div>
+        </div>
+      </div>
+      <div class="signup-right">
+        <div id="form-view">
+          <div class="sr-title">Crée ton compte</div>
+          <p class="sr-sub">Déjà inscrit ? <a href="#" style="color:var(--gold);" onclick="switchTab('login');return false;">Se connecter →</a></p>
+          <div class="sr-tabs">
+            <button class="sr-tab active" id="tab-reg" onclick="switchTab('register')">S'inscrire</button>
+            <button class="sr-tab" id="tab-log" onclick="switchTab('login')">Se connecter</button>
+          </div>
+          <div class="step-indicator" id="step-ind">
+            <div class="step-dot active" id="sd1"></div><div class="step-line2"></div>
+            <div class="step-dot" id="sd2"></div><div class="step-line2"></div>
+            <div class="step-dot" id="sd3"></div>
+            <span class="step-count" id="step-cnt">Étape 1 / 3</span>
+          </div>
+          <!-- STEP 1 -->
+          <div class="signup-form" id="step1">
+            <div class="form-row"><div class="field"><label>Prénom</label><input type="text" placeholder="Ex: Kevin" id="fn"/></div><div class="field"><label>Nom</label><input type="text" placeholder="Ex: Nkouang" id="ln"/></div></div>
+            <div class="field"><label>Email</label><input type="email" placeholder="ton@email.com" id="reg-email"/></div>
+            <div class="field"><label>Téléphone</label><input type="tel" placeholder="+237 6XX XXX XXX"/></div>
+            <div class="field"><label>Mot de passe</label><input type="password" placeholder="Minimum 8 caractères" id="pw" oninput="checkPw(this.value)"/>
+              <div class="pw-strength"><div class="pw-bar" id="pw1"></div><div class="pw-bar" id="pw2"></div><div class="pw-bar" id="pw3"></div><div class="pw-bar" id="pw4"></div></div>
+            </div>
+            <button class="btn-submit" onclick="goStep(2)">Continuer →</button>
+            <div class="or-div"><div class="or-line"></div><span class="or-txt">ou</span><div class="or-line"></div></div>
+            <div class="social-row"><div class="social-btn">🌐 Google</div><div class="social-btn">📘 Facebook</div></div>
+          </div>
+          <!-- STEP 2 -->
+          <div class="signup-form hidden" id="step2">
+            <div class="field"><label>Comment veux-tu gagner ?</label></div>
+            <div class="method-grid">
+              <div class="method-btn selected" id="m-pub" onclick="selMethod('pub')"><span>📣</span><p>Publicité</p><small>CPM &amp; CPC</small></div>
+              <div class="method-btn" id="m-affil" onclick="selMethod('affil')"><span>🔗</span><p>Affiliation</p><small>Jusqu'à 30%</small></div>
+              <div class="method-btn" id="m-both" onclick="selMethod('both')"><span>💰</span><p>Les deux</p><small>Recommandé ⭐</small></div>
+              <div class="method-btn" id="m-content" onclick="selMethod('content')"><span>📱</span><p>Contenu</p><small>Sponsorisé</small></div>
+            </div>
+            <div class="field"><label>Ton pays</label><select id="country"><option value="">-- Sélectionne --</option><option>🇨🇲 Cameroun</option><option>🇸🇳 Sénégal</option><option>🇨🇮 Côte d'Ivoire</option><option>🇬🇦 Gabon</option><option>🇨🇩 RD Congo</option><option>🌍 Autre</option></select></div>
+            <div class="field"><label>Moyen de paiement</label><select><option value="">-- Choisir --</option><option>📱 MTN Mobile Money</option><option>🟠 Orange Money</option><option>💳 PayPal</option><option>🏦 Virement bancaire</option></select></div>
+            <div style="display:flex;gap:10px;"><button class="btn-submit btn-back" onclick="goStep(1)">← Retour</button><button class="btn-submit" style="flex:1;" onclick="goStep(3)">Continuer →</button></div>
+          </div>
+          <!-- STEP 3 -->
+          <div class="signup-form hidden" id="step3">
+            <div class="field"><label>Code de parrainage (optionnel)</label>
+              <div class="ref-row"><input type="text" placeholder="Ex: BERU-KEVIN123" id="refcode"/><button class="ref-apply" onclick="applyRef()">Appliquer</button></div>
+            </div>
+            <div class="field"><label>Pseudo</label><input type="text" placeholder="Ton nom sur la plateforme"/></div>
+            <div class="terms-row"><input type="checkbox" id="terms"/><label for="terms">J'accepte les <a href="#">Conditions d'utilisation</a> et la <a href="#">Politique de confidentialité</a>.</label></div>
+            <div class="terms-row"><input type="checkbox" id="nl"/><label for="nl">Recevoir des conseils pour maximiser mes gains.</label></div>
+            <div style="display:flex;gap:10px;"><button class="btn-submit btn-back" onclick="goStep(2)">← Retour</button><button class="btn-submit" style="flex:1;" onclick="submitSignup()">🚀 Créer mon compte</button></div>
+          </div>
+          <!-- LOGIN -->
+          <div class="signup-form hidden" id="login-form">
+            <div class="field"><label>Email ou téléphone</label><input type="text" placeholder="ton@email.com"/></div>
+            <div class="field"><label>Mot de passe</label><input type="password" placeholder="••••••••"/></div>
+            <div style="text-align:right;margin-top:-8px;"><a href="#" style="font-size:.76rem;color:var(--gold);">Mot de passe oublié ?</a></div>
+            <button class="btn-submit" onclick="submitSignup()">Se connecter →</button>
+            <div class="or-div"><div class="or-line"></div><span class="or-txt">ou</span><div class="or-line"></div></div>
+            <div class="social-row"><div class="social-btn">🌐 Google</div><div class="social-btn">📘 Facebook</div></div>
+            <p style="text-align:center;font-size:.76rem;color:var(--muted);margin-top:8px;">Pas encore de compte ? <a href="#" style="color:var(--gold);" onclick="switchTab('register');return false;">S'inscrire →</a></p>
+          </div>
+        </div>
+        <div class="signup-success" id="success-view">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">Bienvenue sur BERU !</div>
+          <p class="success-sub">Ton compte est créé. Voici ton lien affilié unique — partage-le maintenant !</p>
+          <div class="success-link" id="success-lnk">beru.com/ref/BERU-XXXXXX</div>
+          <button class="btn-submit" style="width:100%;margin-bottom:10px;" onclick="showPage('affiliation')">Accéder à ma Marketplace →</button>
+          <p style="font-size:.73rem;color:var(--muted);">Un email de confirmation a été envoyé.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ CURSOR ═══ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.acard,.mono-card,.testi,.filter-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(3)';ring.style.transform='translate(-50%,-50%) scale(.4)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+/* ═══ PAGE NAVIGATION ═══ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const t=document.getElementById('tab-'+id);
+  if(t) t.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // re-trigger reveals for new page
+  setTimeout(()=>{
+    document.querySelectorAll('#page-'+id+' .reveal:not(.on)').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('on'),i*80);
+    });
+  },100);
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*70);obs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ═══ COUNTER ANIMATION ═══ */
+function countUp(el,target){
+  const dur=1800,start=performance.now();
+  (function tick(now){
+    const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(ease*target).toLocaleString('fr-FR');
+    if(p<1)requestAnimationFrame(tick);else el.textContent=target.toLocaleString('fr-FR');
+  })(start);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){countUp(e.target,+e.target.dataset.target);cObs.unobserve(e.target);}});
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>cObs.observe(el));
+
+/* ═══ FILTER CARDS ═══ */
+function filterCards(btn,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.acard[data-cat]').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.style.display='';
+      card.style.opacity='0';card.style.transform='translateY(14px)';
+      requestAnimationFrame(()=>{card.style.transition='opacity .4s,transform .4s';card.style.opacity='1';card.style.transform='';});
+    }else{
+      card.style.opacity='0';card.style.transform='translateY(8px)';
+      setTimeout(()=>card.style.display='none',350);
+    }
+  });
+}
+
+/* ═══ COPY AFFIL LINK ═══ */
+function copyAffil(code){
+  const link=`beru.com/ref/${code}-${Math.floor(1000+Math.random()*9000)}`;
+  navigator.clipboard?.writeText(link).catch(()=>{});
+  showToast(`🔗 Lien copié : ${link}`);
+}
+function copyTableLink(btn,link){
+  navigator.clipboard?.writeText(link).catch(()=>{});
+  const o=btn.textContent;
+  btn.textContent='✓ Copié!';btn.style.color='var(--green)';btn.style.borderColor='rgba(0,232,122,.3)';
+  setTimeout(()=>{btn.textContent=o;btn.style.color='';btn.style.borderColor='';},2000);
+}
+function copyLinkP3(){
+  const btn=document.querySelector('.p3-copy');
+  navigator.clipboard?.writeText('beru.com/ref/TON-CODE').catch(()=>{});
+  btn.textContent='✓ COPIÉ!';btn.style.background='var(--green)';
+  setTimeout(()=>{btn.textContent='COPIER';btn.style.background='';},2000);
+}
+
+/* ═══ TOAST ═══ */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(12px)';},3200);
+}
+
+/* ═══ LIVE BALANCE ═══ */
+const bals=[47800,51200,38600,62400,44900,55300];
+let bi=0;
+setInterval(()=>{
+  bi=(bi+1)%bals.length;
+  const el=document.getElementById('nav-balance');
+  if(el){el.style.opacity='0';setTimeout(()=>{el.textContent=bals[bi].toLocaleString('fr-FR');el.style.opacity='1';el.style.transition='opacity .3s';},300);}
+},5000);
+
+/* ═══ COUNTDOWN POPUP 2 ═══ */
+let secs=23*3600+59*60+47;
+function updateTimer(){
+  const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+  const eh=document.getElementById('p2-h'),em=document.getElementById('p2-m'),es=document.getElementById('p2-s');
+  if(eh)eh.textContent=String(h).padStart(2,'0');
+  if(em)em.textContent=String(m).padStart(2,'0');
+  if(es)es.textContent=String(s).padStart(2,'0');
+  if(secs>0)secs--;
+}
+updateTimer();setInterval(updateTimer,1000);
+
+/* ═══ LIVE EARNINGS POPUP 3 ═══ */
+const earnAmts=[47800,51200,38400,62750,44300,55900,71200];
+let eidx=0;
+setInterval(()=>{
+  eidx=(eidx+1)%earnAmts.length;
+  const el=document.getElementById('p3-earn');
+  if(el){el.style.opacity='0';setTimeout(()=>{el.textContent=earnAmts[eidx].toLocaleString('fr-FR')+' FCFA';el.style.opacity='1';},300);}
+},3500);
+
+/* ═══ METHOD SELECT (popup 1) ═══ */
+function selectPMethod(el){
+  el.closest('.p-methods-row').querySelectorAll('.p-method-btn').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ═══ SIGNUP FORM ═══ */
+let currentStep=1;
+function goStep(n){
+  document.getElementById('step'+currentStep).classList.add('hidden');
+  document.getElementById('step'+n).classList.remove('hidden');
+  ['sd1','sd2','sd3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.classList.remove('active','done');
+    if(i+1<n)el.classList.add('done');
+    else if(i+1===n)el.classList.add('active');
+  });
+  const sc=document.getElementById('step-cnt');
+  if(sc)sc.textContent=`Étape ${n} / 3`;
+  currentStep=n;
+}
+function switchTab(tab){
+  const isReg=tab==='register';
+  document.getElementById('tab-reg').classList.toggle('active',isReg);
+  document.getElementById('tab-log').classList.toggle('active',!isReg);
+  const si=document.getElementById('step-ind');
+  if(si)si.style.display=isReg?'flex':'none';
+  ['step1','step2','step3'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});
+  const lf=document.getElementById('login-form');
+  if(lf)lf.classList.toggle('hidden',isReg);
+  if(isReg){currentStep=1;const s1=document.getElementById('step1');if(s1)s1.classList.remove('hidden');}
+}
+function selMethod(m){
+  ['pub','affil','both','content'].forEach(id=>{
+    const el=document.getElementById('m-'+id);
+    if(el)el.classList.toggle('selected',id===m);
+  });
+}
+function checkPw(v){
+  const bars=[document.getElementById('pw1'),document.getElementById('pw2'),document.getElementById('pw3'),document.getElementById('pw4')];
+  bars.forEach(b=>{if(b)b.className='pw-bar';});
+  if(!v)return;
+  const score=Math.min(4,Math.floor(v.length/3)+(/[A-Z]/.test(v)?1:0)+(/[0-9]/.test(v)?1:0)+(/[^a-zA-Z0-9]/.test(v)?1:0));
+  const cls=score<=2?'weak':score===3?'medium':'strong';
+  for(let i=0;i<score;i++){if(bars[i])bars[i].classList.add(cls);}
+}
+function applyRef(){
+  const code=document.getElementById('refcode')?.value?.trim();
+  if(code)showToast('✓ Code "'+code+'" appliqué ! Bonus de bienvenue activé.');
+  else showToast('⚠️ Saisis d\'abord un code de parrainage.');
+}
+function submitSignup(){
+  const terms=document.getElementById('terms');
+  if(terms&&!terms.checked){showToast('⚠️ Veuillez accepter les conditions.');return;}
+  const fn=document.getElementById('fn')?.value||'AMI';
+  const code='BERU-'+fn.substring(0,4).toUpperCase()+Math.floor(1000+Math.random()*9000);
+  const sl=document.getElementById('success-lnk');
+  if(sl)sl.textContent='beru.com/ref/'+code;
+  document.getElementById('form-view').style.display='none';
+  const sv=document.getElementById('success-view');
+  if(sv)sv.classList.add('show');
+}
+
+/* ═══ INITIAL REVEAL FOR FIRST PAGE ═══ */
+setTimeout(()=>{
+  document.querySelectorAll('#page-accueil .reveal').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('on'),i*80);
+  });
+},200);
+</script>
+</body>
+</html>
